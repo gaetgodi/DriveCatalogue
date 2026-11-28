@@ -1,0 +1,447 @@
+DRIVE CATALOGUE — OFFLINE HELP
+
+Drive Catalogue 1.0.0
+
+Press F1 or Help (F1) to open this document. No internet connection is required.
+Close Help to return to the catalogue or scan dialog. This is a metadata catalogue:
+it records names, paths, logical sizes and times, not file contents or disk images.
+To find historical information across all catalogues, start with Discover... (see Discovering historical
+information below).
+
+GETTING STARTED AND CREATING A CATALOGUE
+Extract the complete ZIP to a writable folder and run DriveCatalogue.exe.
+The launcher checks dependencies before starting JQt and opens only the Drive
+Catalogue window. See INSTALL.md for prerequisites and installation.
+
+Catalogues and interface settings live in %LOCALAPPDATA%/DriveCatalogue/DC6D2A/catalogues by default; private
+launch/worker diagnostics live under %LOCALAPPDATA%/DriveCatalogue/DC6D2A/launch-*. Existing databases may stay
+in their original locations. No catalogue is bundled, opened or scanned by default.
+
+To create a catalogue, choose Scan / Refresh, then Establish new baseline.
+Select the connected local drive. Advanced allows an exact local folder scope.
+Review the catalogue destination: it must be a brand-new file outside the scanned
+directory tree. Browse... proposes a name built from the volume and scan root (for
+example Backup-2024-Trip.sqlite); change it freely. An existing file is never renamed
+or overwritten by the suggestion. It may be on the same drive. In Advanced, Browse... selects a
+source folder; typing or pasting a local folder path also works.
+
+Use Browse alternative if required. A catalogue database cannot be stored on the
+drive being scanned. Preview Scan checks identity, exact scope and destination.
+
+Read the preview, then explicitly confirm Start New Scan. Merely opening this
+dialog, selecting a drive or previewing does not start acquisition.
+
+Identity details... (in the Scan / Refresh dialog) opens a read-only window with the
+complete identity evidence for the selected registered catalogue or the prepared
+preview. It opens centred over the window that opened it; Close evidence returns
+to the dialog. It only displays information and changes nothing.
+
+SCANNING AND CANCELLATION
+The Python helper acquires metadata only. It does not read or hash source-file
+contents. Links/reparse points are not followed. Cancel scan safely requests a
+checkpoint stop. Keep the application open while cancellation completes; while a
+scan is running the application refuses to close (a message says so), so use Cancel
+scan safely first and close once it has finished. Do not remove a drive mid-scan.
+
+The Scan / Refresh dialog stays in front of the main window, but the main window
+is not locked: you can drag it to another monitor, scroll and read the lists, and
+hover for details while a scan runs. Controls that would conflict with the scan
+(opening catalogues, Scan / Refresh, filters, paging, sorting, folder navigation)
+are disabled until the dialog is closed.
+
+A successful completed scan establishes a baseline. Partial, failed and cancelled
+attempts retain their recorded history and uncertainty; they do not prove deletion.
+No physical scans were performed during distribution verification.
+
+REFRESHING A CATALOGUE
+Select the catalogue, then Scan / Refresh. A known baseline is selected when
+available. Choose the correct registered catalogue/scope and connected drive.
+A drive letter is a mount observation, not a permanent physical identity. Explicitly
+confirm the registered computer, physical drive and volume match. Contradictory
+identity evidence blocks refresh. Inspect Preview Scan and confirm Start Refresh.
+Refresh appends scan history and preserves earlier snapshots. It cannot broaden
+the recorded folder scope. Preview becomes invalid if a relevant selection changes.
+
+In Refresh, choosing a registered catalogue (from the list or with Locate existing
+catalogue...) fills the read-only destination with its full path and keeps the list,
+destination and Identity details in step. If its recorded drive or volume does not match
+the connected drive, a warning says so and Preview Scan refuses it; confirm identity
+only when it is the same computer, physical drive and volume.
+
+Historical archives lack the identity/coverage evidence required for direct refresh.
+Their Scan / Refresh route establishes a separate baseline catalogue after explicit
+drive/scope selection and confirmation. It never converts the archive. Only a
+completed baseline is associated with the historical catalogue; later refresh uses
+that companion. Historical snapshots remain independently selectable in the archive.
+
+BROWSING AND FILTERING
+Choose a saved Catalogue, or Browse for catalogue. Format is detected read-only.
+Browse opens in the current catalogue's directory, otherwise the last browsed
+directory, otherwise the managed catalogue directory. Cancel changes nothing.
+Choose a drive to go to its root. Use Up, open a subfolder, or type a folder path
+and press Go. Select a catalogue and press Open to browse it. To register a
+folder's catalogues together, choose Register all catalogues in this folder...,
+review the list, then press Register new, prepare indexes. Registration validates
+catalogues directly in the folder and skips existing registrations.
+Browsing catalogues does not access the original drives, scan or modify databases.
+
+Root, Up and child folders navigate recorded paths. Include descendants controls
+recursive selection. Filename contains, extension, enabled modified-date bounds,
+file state and Hide system/application folders refine results. Apply filters runs
+the query; Clear filters resets those filters. Folder summaries ignore filters.
+Active catalogues also offer Path contains and a Size (bytes) from/to range; * and ?
+are wildcards in the Filename, Path and extension filters and then match the whole
+value. Export CSV writes every matching file, not just the page. Sizes are logical
+file sizes, never disk usage.
+
+The file list shows Filename, Folder, Logical size, Modified and Extension. File state is
+recorded and calculated as before, but its column is hidden by default; tick
+Show file state column to display it. The state filter, sorting by State and
+File details / provenance remain available either way.
+
+The current folder is shown in bold directly above the Child folders heading, with
+Root and Up beside it. Column widths start fitted to their content and the window.
+
+Drag a column border to resize it; your widths are remembered between sessions.
+
+Click a column heading to sort by it, and click again to reverse the order; an arrow
+on the heading shows the column and direction, and stays visible (the headings just
+stop responding) while the Scan / Refresh dialog is open. Sorting
+covers every matching file, not just the visible page: sizes and dates sort as
+numbers and times, and file and folder names sort without regard to case (ties by
+exact spelling). The Sort and Descending boxes stay in step with the headings.
+
+Rest the pointer on any cell of a file or folder row for its details in a tooltip
+(for a file: name, folder, size, modified time and state; for a folder: path, record
+count and logical size). Long values may still be cut off, so
+click a file (or move with the arrow keys): its complete name, full folder, size,
+modified time and state appear in the line below the list and stay there.
+
+The Child folders list shows each child's full path, record count and logical size;
+double-click one, or select it and press Open selected folder, to navigate into it.
+
+These column features need a JQt build that provides the wd table extensions (the
+build this package ships). The application asks the runtime for them every time it
+starts; if they are missing (or DRIVE_CATALOGUE_TABLE_BACKEND=off is set) it keeps the
+earlier behaviour: equal fixed columns, a Child folders list, and sorting from the Sort
+box. DRIVE_CATALOGUE_TABLE_BACKEND=bridge selects the earlier r8 mechanism instead,
+which works only with the original RC5 r7 JQt it was verified against (with it,
+DRIVE_CATALOGUE_QT_BRIDGE=0 switches the column features off). The check result
+is in qt-bridge.txt in the session folder. Nothing else changes: scanning, the catalogue
+format and your data are not affected.
+
+Below the totals, the catalogue's origin is shown from its recorded registration:
+its file, the physical drive, the recorded volume, the recorded drive letter (which
+may differ from the current letter) and the original scan root, including any
+subfolder. If none was recorded (older or historical catalogues) it says so; nothing
+is guessed.
+
+Choose sort direction and 100/500/1000 records per page; Previous/Next paginate.
+Cancel calculation stops the worker's current read-only calculation; reopen the
+snapshot if necessary. A disconnected source drive does not prevent browsing.
+
+SNAPSHOTS, SIZES AND DETAILS
+Snapshot selects a particular recorded scan/scope. It appears when multiple
+snapshots exist; it stays pinned until explicitly changed. A new acquisition does
+not silently replace the snapshot on screen. Newest recorded scans are listed first.
+
+Direct, descendants-only and combined totals have distinct meanings. Filtered totals
+cover all result pages; displayed-page totals cover only that page. Sizes use binary
+units (1024 bytes per KiB, then MiB, GiB, TiB). They are logical bytes, not disk space
+allocated. Unknown sizes are counted separately. Last-known sizes can include
+missing/unknown records. Select a file and use File details / provenance for exact
+bytes, exact current-query totals and recorded provenance. Recorded scan errors
+shows saved errors; it never retries scanning automatically.
+
+PARTIAL COVERAGE AND WARNINGS
+Always read the coverage/status line. Access-denied paths, errors, exclusions,
+interruption and unavailable locations limit what was observed. Unobserved does
+not mean missing. A partial scan cannot prove deletion from an inaccessible subtree.
+
+Very long folder paths (over 260 characters) are scanned normally, including on
+Windows systems where long-path support is switched off; recorded paths stay as they
+are on the drive. Any folder that still cannot be read is listed as an error and as
+inaccessible coverage, and its contents are not counted.
+
+Historical completion text does not establish complete coverage or drive identity.
+Snapshots and last-known records must not be treated as current live-drive facts.
+
+THE CONSOLIDATION WORKSPACE: ONE WORKFLOW
+Consolidation gathers the files you want to keep from many old drives, discs and tapes into
+ONE permanent repository, storing each distinct file only once. Open the Workspace button
+(main window, Consolidation window or Repository window) to see the whole workflow in one place.
+
+The workspace has five parts. Project: what do I want to preserve? Repository: where do I want
+to preserve it? Acquisition: which source should I process next? Progress: what has been
+preserved and what remains? Reconstruction: recreating the original folders from the
+repository - planned for a later stage, not available yet.
+
+The active project and repository are always shown at the top. "NOT SELECTED" means you still
+have to choose one. The line NEXT STEP says what to do now, and the button beside it does it.
+Everything shown on one window is refreshed automatically when you change something in
+another: you never have to close and reopen a window to see a new project, repository,
+decision or result.
+
+Nothing in the workspace changes a catalogue, a historical drive or a disc. Drives and discs
+are only read, and only when you press an Acquire or Retry button.
+
+DISCOVERING HISTORICAL INFORMATION
+Discover... (the first button of the main window) is the natural starting point. It works across
+all your catalogues at once, needs no project and no repository, and never reads a drive or a
+disc: every answer comes from the catalogues you already made.
+
+Search in: all registered catalogues, or only the ones chosen in Catalogues.... Filters: filename,
+path, extension, size in bytes, modified date (YYYY-MM-DD). They can be combined. Press Search.
+
+Show results: you can look at the matches in five ways. Individual occurrences lists every file
+once per catalogue. Grouped by filename puts equal names together (upper and lower case are not
+distinguished, and the exact spellings are kept and counted). Grouped by filename and exact size
+and Grouped by filename, exact size and modified time make the groups smaller and more alike.
+Grouped by source catalogue shows how much each catalogue contributes. For every group you see the
+size (exact, or the range), the number of occurrences, the number of catalogues and the range of
+modified dates. A file whose size or time was not recorded is never grouped with another one.
+
+Groups are made from catalogue information only. Equal name, size and time make files look alike;
+they do not prove that the contents are identical. You decide what looks like the same file.
+
+WHERE IS IT? SOURCES AND RANKING
+Highlight a group and the right-hand list immediately shows which catalogues hold it: how many
+occurrences, how many groups, how many bytes, the range of modified dates and, once you press
+Which sources are connected?, whether the drive or disc seems to be connected. Click any catalogue
+to list only its occurrences below the results; the ranking is advice, you may pick any source.
+
+Rank catalogues by Most matching occurrences answers: where are the most copies? For a single file
+name, this is often the drive worth exploring, because it probably holds the
+related material around it. Most information groups covered answers a different question: which
+catalogue holds the most of the different things I am interested in? Most logical bytes ranks by
+size. The numbers are different on purpose: three copies of one file are three occurrences but
+only one group.
+
+To collect interest from several searches press Add to information of interest on a highlighted
+group (or double-click it). The list on the right keeps those groups; the catalogues are then
+ranked by how much of that list they hold. Starting a new search or regrouping clears the list,
+because the groups change.
+
+EXPLORING THE SURROUNDING DIRECTORIES
+Select an occurrence in the list under the results and press Explore this folder in the catalogue
+browser (or double-click it). The ordinary catalogue browser opens that catalogue at the folder
+that contains the file, expanded in the directory tree, so you can look at the parent folders, the
+sibling folders, the other files of the folder and whole trees. No original drive is needed. Press
+Back to Discovery (main window) to return: your search, grouping, highlighted group, chosen
+catalogue and list of interest are exactly as you left them.
+
+EXAMPLE: FIND A FILE ACROSS CATALOGUES
+Open Discover..., search all registered catalogues for a name such as
+meeting-notes.txt, and group by filename. Select a result to see which
+catalogues contain it. Select an occurrence and use Explore this folder
+to browse the recorded folder. Back to Discovery restores the results.
+
+WHEN TO USE A REPOSITORY
+Retrieval to an ordinary folder is for recovering or inspecting files. A repository is for
+permanent, verified preservation: files are copied once, checked by a checksum and kept with their
+history (see the repository and acquisition sections). You may use either, or both. Grouping in
+Discover never requires a repository, a project or any reading of file contents.
+
+CATALOGUES, REGISTRATION AND INDEXES
+A catalogue is a database of names, folders, sizes and times of the files of one drive, disc or
+folder tree at one moment. Create one with Scan / Refresh (see "Getting started" above). For a
+CD or DVD insert the disc, press Refresh connected drives, choose the optical drive, give the
+catalogue a new name and scan. A catalogue never contains file contents.
+
+Registration lists a catalogue in the application. A catalogue file that appears in your
+designated catalogue folder is registered automatically when you open Catalogues...; removing
+a registration is always a confirmed action. A catalogue that cannot be found stays listed as
+"File missing" and is never deleted.
+
+Each catalogue has a portable browser index (a small companion database built from the
+catalogue). It makes browsing and counting fast. It is prepared automatically when needed and
+can always be rebuilt; the catalogue itself is never altered.
+
+INVENTORY
+Inventory (main window) summarises the registered catalogues: how many files, how much data,
+which kinds of content and which storage contexts, without reading any drive. It is advisory:
+it helps you decide what matters. Categories are suggestions, not decisions.
+
+CONSOLIDATION PROJECTS AND DECISIONS (INCLUDE, EXCLUDE, REVIEW)
+A consolidation project says which catalogued files you want to preserve. Create one with
+Projects and decisions... (Consolidation window): choose a name, the catalogues that take part
+and a starting profile.
+
+Every file occurrence in the project has one decision. Include: preserve it. Exclude: do not
+preserve it. Review: undecided; it is not acquired until you decide. Rules decide in bulk (for
+example "exclude temporary files"); the first matching rule in priority order wins; files no rule
+matches are Review. You can override any single file, and the override outranks every rule.
+On media where capitals matter (CD and DVD) names that differ only in capitals are different
+files and are decided separately.
+
+SELECTION PREVIEWS
+The preview counts exactly how many files and bytes each decision gives, per catalogue, type and
+rule, from the catalogues' indexes (no drive is read). After you change rules or decisions the
+numbers are marked out of date; press Recalculate preview. Recalculation of a large collection
+takes time, so it is never started automatically after each small edit. Reopening a project shows
+the stored preview again without recalculating. When you are satisfied, Accept the selection.
+
+REPOSITORY CREATION AND ASSOCIATION
+The repository is one ordinary folder on a drive that is not a historical source: preserved
+files (as normal files with their original names), a small metadata database and a README.
+Create it with Repository... (type or Browse to a new empty folder). It can be copied to another
+drive and opened there. Never put it on a drive you are still consolidating.
+
+Associating a project with the repository records every Include occurrence in the repository
+as "still to acquire". No drive is read and nothing is copied. If you change the project's
+decisions later, associate again so the repository follows; the workspace tells you when this
+is needed.
+
+POTENTIAL VERSUS VERIFIED DUPLICATES
+The application keeps four things strictly apart. A historical occurrence is a file as a
+catalogue recorded it (where, name, size, time). A metadata candidate is a group of
+occurrences with the same name, size and time: promising, but only a guess. Verified identical
+content is proof: the SHA-256 checksum of the bytes actually read from the source, compared with
+what is already preserved. Distinct versions have different checksums.
+
+Files with the same name, size and time but different contents are kept separately. Identical
+contents under different names are stored once. Every occurrence record and its origin is kept
+even when its content is stored only once. A file is never called preserved or verified because
+another file looks similar.
+
+SOURCE PRIORITIZATION
+A source is one catalogued disc, drive or snapshot. The workspace ranks the sources of the
+project: first the one expected to add the most NEW content, using the metadata candidates.
+For each source it shows: selected files and bytes; outstanding (selected, not yet preserved);
+ESTIMATED new content and potential overlap; VERIFIED preserved content; acquisition progress and
+files needing attention.
+
+Estimates use only names, sizes and times. They are labelled ESTIMATE because equal metadata
+does not prove equal content and different names can hold equal content. The upper bound is
+always all outstanding bytes. Verified figures come from checksums of files actually read.
+
+How the ranking works: files that are metadata candidates of content already preserved are
+counted as likely duplicates; files that repeat inside one source count once; a file offered by
+several sources counts for the source processed first. Sources are ordered by estimated new
+bytes, then by number of new files, then by age of catalogue. Each time a source is processed the
+ranking is recalculated, so the sources whose files are now covered fall down the list.
+
+The recommendation is advice. If a particular disc or drive is at hand, select it and process it:
+nothing is excluded or forgotten by the order.
+
+OPTICAL MEDIA (CDS AND DVDS): IDENTIFICATION
+A drive letter is never used to identify a disc. Before acquiring, the application compares the
+disc in the chosen drive with the catalogue of the selected source using the root-entry
+fingerprint recorded when the disc was scanned (names, sizes and times of the top-level
+entries). A different fingerprint blocks acquisition: insert the correct disc.
+
+The fingerprint is evidence, not proof: two different discs with identical top-level listings
+cannot be told apart, and blank or repeated volume labels say nothing. So for discs you always
+tick "I confirm the inserted disc or drive is the one catalogued as the selected source".
+Where a catalogue recorded no identity at all the same confirmation is needed. Even then every
+file is checked against the catalogue before it is preserved.
+
+Historical paths on a disc are case-sensitive: the application opens exactly the recorded
+spelling and never substitutes a differently spelled file. Discs are read only and need not
+be writable.
+
+FILE ACQUISITION
+Choose a source in the list, choose its drive (Refresh drives), press Check media, then Acquire
+selected source. For each selected file the application: finds the file by its exact recorded
+path; compares size and time with the catalogue; reads it, computing the SHA-256 checksum while
+copying it into the repository; checks the stored copy; and only then records the file as
+preserved. If the same content is already in the repository only a link is added and nothing is
+stored twice. One read of a file also serves the same file recorded in another catalogue of the
+same volume when path, size and time agree.
+
+A file that has changed since it was catalogued, or is missing, is NOT silently associated; it
+gets a status (below) and waits for you. A failed file never invalidates the files already
+preserved from the same source. The sources, discs and catalogues are never modified.
+
+Before reading, the application checks the repository: that it is the repository chosen, that it
+is reachable and writable and that enough space is free. If the pending files may not fit you
+are told, and you may choose to proceed until space runs out.
+
+ERROR AND RETRY STATUSES
+Pending: selected, not yet acquired. In progress: being read now. Verified and newly preserved:
+read, checksummed, stored. Verified duplicate: content already preserved; only a link was added.
+Source unavailable: the disc or drive stopped answering; the run stops and the rest stays pending.
+File missing: nothing at the exact recorded path. Source changed: size or time differs from the
+catalogue (or it is now a folder or link); the new content is not linked to the old record.
+Read failure: the file could not be read (a bounded number of attempts is made for temporary
+errors; permission errors are not repeated). Verification failure: the copy did not verify.
+Repository write failure: the repository could not store the file (for example it is full). Deferred:
+set aside by you.
+
+Failed and deferred files stay recorded and eligible. Retry failed tries every failed file again
+(after you cleaned the disc, reinserted it or fixed the cause); Retry failed and deferred also
+includes deferred ones; Defer failures sets the failed ones aside. A normal Acquire run never
+touches them. A file that cannot be read is not retried over and over in the same run.
+
+A finished run is not the same as everything being preserved: the summary says whether every
+selected file of that source is now preserved or which statuses remain.
+
+READING THE REPOSITORY AND ACQUISITION STATISTICS
+Logical bytes are the sizes of the files as they were. Physical bytes are what the repository
+actually stores; duplicates cost nothing. Verified saving is logical minus physical for files that
+were read and checked. Estimated saving comes from metadata candidates and may be wrong; it is
+always labelled ESTIMATE and is never promised for sources not yet processed.
+
+Progress while acquiring shows the current source and file, files processed and outstanding,
+logical bytes verified, new content, verified duplicates, physical bytes added, failures,
+deferred files and elapsed time. After a source the completion summary repeats these as final
+figures. Figures in the repository windows are cached and refresh only when something changed.
+
+CANCELLATION AND SAFE CONTINUATION
+Cancel stops after the current chunk of the current file; that file stays pending and everything
+already committed stays. Closing the application or a crash is also safe: an interrupted copy
+leaves only its own temporary file, which is cleaned up. Before the next acquisition the
+repository finishes or discards interrupted operations itself and makes files that were in progress
+pending again. Simply start Acquire again to continue: nothing is read twice that was preserved.
+If the priorities became out of date, recalculate them first; the workspace refuses to use an
+outdated plan.
+
+WORKED EXAMPLE: CONSOLIDATING A COLLECTION OF CDS OR DVDS
+1. Scan each disc: Scan / Refresh, Refresh connected drives, choose the optical drive, a new
+catalogue name, Preview Scan, Start. Repeat for every disc. A disc is only read for names, sizes
+and times.
+2. Catalogues...: the new catalogues are registered; prepare their indexes.
+3. Consolidation... then Projects...: create a project over all the disc catalogues. Check the
+Include count in the preview and adjust rules; Accept when satisfied.
+4. Repository...: create the repository on a drive that is not a source. Choose the project and
+Associate. "Content still requiring acquisition" equals the Include count; nothing is copied.
+5. Workspace: confirm both project and repository are shown; press Recalculate priorities.
+6. The first disc in the list is recommended. Insert it, press Refresh drives, choose the optical
+drive, Check media, tick the confirmation, press Acquire selected source.
+7. Watch Progress. When it finishes read the summary: new content, verified duplicates, physical
+bytes added, failures. Anything needing attention is listed with its status.
+8. The priorities recalculate. Insert the next recommended disc (or any disc you prefer) and
+repeat. Discs whose files are now mostly duplicates move down the list but are never skipped.
+9. If you must stop, press Cancel; later insert the same disc and press Acquire to continue.
+10. For files marked Source changed, File missing or Read failure: clean or reinsert the disc and
+use Retry failed, or Defer failures and decide later.
+
+TROUBLESHOOTING
+If startup fails, the launcher prints the missing dependency and installation
+instructions. Read README.md and the named %LOCALAPPDATA%/DriveCatalogue/DC6D2A/launch-* diagnostics. An unavailable
+scanner helper leaves browsing available; restore the correct Python runtime to scan.
+
+Do not edit global J startup. All portable J processes use private profiles.
+If preferences become unusable, close the app and rename %LOCALAPPDATA%/DriveCatalogue/DC6D2A/catalogues/interface.bin
+(settings only). Do not delete or edit catalogue databases as a troubleshooting step.
+
+The accepted worker guard is two million records / a 2 GiB J loading budget;
+large metadata loads can take time. Progress and calculation cancellation remain
+available. See INSTALL.md and SOURCE_AVAILABILITY.md.
+
+STARTING AND CLOSING DRIVE CATALOGUE
+Start with DriveCatalogue.exe. Only the Drive Catalogue window appears; the JQt
+Term window that hosts it is hidden for the whole session, including when the
+catalogue window is minimised.
+
+Close with File > Close Drive Catalogue or the window's close button. Closing
+cancels any running scan or calculation and waits for the scanner and worker to
+stop in order, saves the window position, closes the dialogs and then ends this
+launch's own JQt session. Nothing else is terminated: other J, JQt or Drive Catalogue
+windows and processes keep running. Leave the application open until a cancelling
+scan has finished stopping.
+
+SOURCE CODE AND LICENSES
+The Drive Catalogue application source is MIT licensed. See LICENSE.
+Third-party components retain their own terms. See THIRD-PARTY-NOTICES.md
+and SOURCE_AVAILABILITY.md.
