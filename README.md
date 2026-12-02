@@ -8,6 +8,8 @@
 2. If required, install the **Microsoft Visual C++ v14 x64 Redistributable** using [Microsoft's official download and installation guidance](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist).
 3. Double-click **DriveCatalogue.exe** in the extracted folder.
 
+Windows 11 may display a security warning or block a bundled runtime file. See [Windows Security Warnings](INSTALL.md#windows-security-warnings) to identify the message and verify your download.
+
 GitHub’s green **Code → Download ZIP** downloads source code only. Use the Windows download above to get the application. See the [installation instructions](INSTALL.md) and [first-use guide](FIRST-USE.md).
 
 ## About Drive Catalogue
