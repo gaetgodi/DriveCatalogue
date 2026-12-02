@@ -1,6 +1,8 @@
 # Install Drive Catalogue 1.0.0 on Windows
 
-## Ready-to-run download
+## Windows installation
+
+Use the ready-to-run Windows ZIP from **Releases**. GitHub’s green **Code → Download ZIP** downloads source code only.
 
 1. Download [`DriveCatalogue-1.0.0-windows-x64.zip`](https://github.com/gaetgodi/DriveCatalogue/releases/download/v1.0.0/DriveCatalogue-1.0.0-windows-x64.zip) from the [v1.0.0 GitHub release](https://github.com/gaetgodi/DriveCatalogue/releases/tag/v1.0.0).
 2. Extract the entire ZIP into a short, writable folder. Keep the executable and all runtime folders together; do not launch it from inside the ZIP.
