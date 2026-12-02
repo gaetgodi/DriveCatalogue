@@ -11,9 +11,9 @@ The application source is available under the [MIT License](LICENSE). Runtime co
 
 ## Downloads
 
-- `DriveCatalogue-1.0.0-source.zip` contains the application source, launcher and packaging code, build instructions and notices.
-- `DriveCatalogue-1.0.0-windows-x64.zip` is the proposed Windows download name, pending redistribution clearance. The accepted archive has SHA-256 `caa5ae3ae58621f332c1e4b6f3a23e08e895f002c281b2e65c40501034f8a58a`. It retains its original DC6D2A labels and bundled documentation.
+- [`DriveCatalogue-1.0.0-windows-x64.zip`](https://github.com/gaetgodi/DriveCatalogue/releases/download/v1.0.0/DriveCatalogue-1.0.0-windows-x64.zip) is the ready-to-run Windows x64 application. SHA-256: `c74045d98b6cc53ba67847ba13ea6b4e5baa369c15220c779fd6e3a6ce491c7e`.
+- `DriveCatalogue-1.0.0-source.zip` contains application source, launcher and packaging code, build instructions and notices. GitHub's automatically generated **Source code** ZIP/TAR archives are also source snapshots. These source downloads are not the ready-to-run application.
 
-The Windows package needs the **Microsoft Visual C++ v14 x64 Redistributable** (minimum 14.44.35211.0). Extract the ZIP and launch **DriveCatalogue.exe** for the GUI. See [installation](INSTALL.md) and [first use](FIRST-USE.md).
+For Windows, download the Windows x64 ZIP, extract the entire ZIP into a folder, install the **Microsoft Visual C++ v14 x64 Redistributable** if required using [Microsoft's official guidance](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist), then double-click **DriveCatalogue.exe**. Select a drive to catalogue or register existing catalogues. J, JQt, Qt and Python are bundled, and the application runs offline. See [installation](INSTALL.md) and [first use](FIRST-USE.md).
 
-Windows redistribution still requires exact corresponding source and build materials for MPIR, identification of the `pthreadVC3.dll` build and applicable terms, and matching Qt build, source and notice records. [Source availability and provenance](SOURCE_AVAILABILITY.md)
+The owner has chosen to publish this accepted Windows archive while exact corresponding source and build materials for MPIR, identification of the `pthreadVC3.dll` build and applicable terms, and matching Qt build, source and notice records remain unresolved. Publication does not represent those requirements as satisfied. [Source availability and provenance](SOURCE_AVAILABILITY.md)
